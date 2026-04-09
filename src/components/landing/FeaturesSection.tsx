@@ -5,25 +5,25 @@ const features = [
     icon: Search,
     title: "Keyword Search",
     description: "Simply type a product name. AutoExtract discovers and extracts everything related to your intent across hundreds of products.",
-    color: "from-primary to-[hsl(258,90%,66%)]",
+    color: "from-primary/10 to-primary/5",
   },
   {
     icon: Layers,
     title: "Bulk Page Scanning",
     description: "Scan up to 50 pages deep in a single session. Build an entire store inventory in seconds, not hours.",
-    color: "from-success to-[hsl(170,69%,41%)]",
+    color: "from-primary/10 to-primary/5",
   },
   {
     icon: PenLine,
     title: "Instant Inline Editing",
     description: "Refine titles, prices, and descriptions right in our high-density table. Click, type, and go precisely as you want.",
-    color: "from-warning to-[hsl(20,92%,50%)]",
+    color: "from-primary/10 to-primary/5",
   },
   {
     icon: FileSpreadsheet,
     title: "One-Click Export",
     description: "Ready-to-publish exports for Daraz, Shopify, and more. All assets and data perfectly formatted and verified.",
-    color: "from-primary to-[hsl(200,89%,64%)]",
+    color: "from-primary/10 to-primary/5",
   },
 ];
 
@@ -36,14 +36,14 @@ const highlights = [
 
 const FeaturesSection = () => {
   return (
-    <section className="py-24 lg:py-32 relative">
+    <section className="py-16 sm:py-20 relative bg-slate-50/30">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(234_89%_64%/0.03),transparent_70%)]" />
       <div className="container relative mx-auto px-6">
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/5 px-4 py-1.5 text-xs font-semibold text-primary mb-6 uppercase tracking-wider">
+        <div className="text-center mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/5 px-4 py-1.5 text-xs font-medium text-primary mb-6">
             Features
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-foreground mb-5 tracking-tight">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
             Everything you need to{" "}
             <span className="text-gradient">manage products</span>
           </h2>
@@ -53,17 +53,20 @@ const FeaturesSection = () => {
         </div>
 
         {/* Feature cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-20">
           {features.map((feature, index) => (
             <div
               key={feature.title}
-              className="group relative rounded-2xl border border-border/60 bg-card p-8 shadow-card hover:shadow-elevated transition-all duration-500 hover:-translate-y-1"
+              className="group relative rounded-3xl border border-primary/5 bg-white p-8 sm:p-10 shadow-sm hover:shadow-premium transition-all duration-500 hover:-translate-y-2"
             >
-              <div className={`h-12 w-12 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                <feature.icon className="h-6 w-6 text-primary-foreground" />
+              <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 group-hover:rotate-2 transition-transform duration-300`}>
+                <feature.icon className="h-7 w-7 text-primary" />
               </div>
-              <h3 className="text-xl font-bold text-foreground mb-2.5">{feature.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{feature.description}</p>
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">{feature.title}</h3>
+              <p className="text-slate-500 text-sm sm:text-base leading-relaxed font-medium">{feature.description}</p>
+              
+              {/* Subtle accent light */}
+              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/5 to-transparent rounded-tr-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
           ))}
         </div>
@@ -75,7 +78,7 @@ const FeaturesSection = () => {
               <div className="h-10 w-10 rounded-xl bg-primary/8 flex items-center justify-center mx-auto mb-3 group-hover:bg-primary/15 transition-colors">
                 <h.icon className="h-5 w-5 text-primary" />
               </div>
-              <p className="text-sm font-semibold text-foreground">{h.label}</p>
+              <p className="text-sm font-medium text-foreground">{h.label}</p>
               <p className="text-xs text-muted-foreground mt-0.5">{h.desc}</p>
             </div>
           ))}

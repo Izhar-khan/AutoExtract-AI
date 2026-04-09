@@ -11,10 +11,10 @@ const Navbar = () => {
     <nav className="sticky top-0 z-50 border-b border-border/50 glass">
       <div className="container mx-auto px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="h-9 w-9 rounded-xl gradient-primary flex items-center justify-center shadow-premium">
-            <Package className="h-4.5 w-4.5 text-primary-foreground" />
+          <div className="h-9 w-9 rounded-xl bg-slate-900 flex items-center justify-center shadow-lg">
+            <Package className="h-5 w-5 text-white" />
           </div>
-          <span className="font-extrabold text-xl tracking-tight text-foreground">AutoExtract AI</span>
+          <span className="font-bold text-xl text-slate-900 tracking-tight">AutoExtract AI</span>
         </div>
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           <a href="#features" className="hover:text-foreground transition-colors duration-200">Features</a>
@@ -27,7 +27,7 @@ const Navbar = () => {
           </Button>
           <Button
             size="sm"
-            className="gradient-primary text-primary-foreground hover:opacity-90 shadow-premium font-semibold px-5"
+            className="gradient-primary text-primary-foreground hover:opacity-90 shadow-premium font-medium px-5"
             onClick={() => navigate("/dashboard")}
           >
             Get Started Free

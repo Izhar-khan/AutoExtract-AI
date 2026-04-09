@@ -36,53 +36,53 @@ const PricingSection = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="py-24 lg:py-32 relative">
-      <div className="absolute inset-0 bg-secondary/30" />
+    <section className="py-16 sm:py-20 relative">
+      <div className="absolute inset-0 bg-slate-50/50" />
       <div className="container relative mx-auto px-6">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/5 px-4 py-1.5 text-xs font-semibold text-primary mb-6 uppercase tracking-wider">
+        <div className="text-center mb-10 sm:mb-12">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/5 px-4 py-1.5 text-xs font-medium text-primary mb-6">
             Pricing
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-foreground mb-5 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mb-5 tracking-tight">
             Simple, <span className="text-gradient">transparent</span> pricing
           </h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+          <p className="text-slate-500 text-base sm:text-lg max-w-xl mx-auto font-medium">
             Start free, scale as you grow. No hidden fees, cancel anytime.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className={`rounded-2xl border p-8 flex flex-col transition-all duration-300 hover:-translate-y-1 ${
+              className={`rounded-3xl border p-10 flex flex-col transition-all duration-500 hover:-translate-y-2 ${
                 plan.popular
-                  ? "border-primary/30 bg-card shadow-premium relative scale-[1.02]"
-                  : "border-border/60 bg-card shadow-card hover:shadow-elevated"
+                  ? "border-primary bg-white shadow-premium relative scale-[1.05] ring-4 ring-primary/5"
+                  : "border-slate-100 bg-white shadow-card hover:bg-slate-50/50"
               }`}
             >
               {plan.popular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 gradient-primary text-primary-foreground text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 gradient-primary text-primary-foreground text-xs font-semibold px-4 py-1.5 rounded-full shadow-lg">
                   Most Popular
                 </div>
               )}
-              <h3 className="text-lg font-bold text-foreground">{plan.name}</h3>
-              <div className="mt-4 mb-2">
-                <span className="text-4xl font-extrabold text-foreground tracking-tight">{plan.price}</span>
-                <span className="text-muted-foreground text-sm font-medium">{plan.period}</span>
+              <h3 className="text-xl font-semibold text-slate-900">{plan.name}</h3>
+              <div className="mt-6 mb-3 flex items-baseline gap-1">
+                <span className="text-5xl font-bold text-slate-900 tracking-tight">{plan.price}</span>
+                <span className="text-slate-500 text-sm font-medium">{plan.period}</span>
               </div>
-              <p className="text-muted-foreground text-sm mb-8">{plan.description}</p>
-              <ul className="space-y-3.5 mb-10 flex-1">
+              <p className="text-slate-500 text-sm mb-10 leading-relaxed font-medium">{plan.description}</p>
+              <ul className="space-y-4 mb-10 flex-1">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-center gap-2.5 text-sm text-foreground">
-                    <div className={`h-5 w-5 rounded-full flex items-center justify-center flex-shrink-0 ${plan.popular ? 'bg-primary/15' : 'bg-success/15'}`}>
-                      <Check className={`h-3 w-3 ${plan.popular ? 'text-primary' : 'text-success'}`} />
+                  <li key={feature} className="flex items-center gap-3 text-sm text-slate-600 font-medium leading-tight">
+                    <div className="h-5 w-5 rounded-full flex items-center justify-center flex-shrink-0 bg-primary/10">
+                      <Check className="h-3 w-3 text-primary" />
                     </div>
                     {feature}
                   </li>
                 ))}
               </ul>
               <Button
-                className={`h-12 font-semibold transition-all duration-300 ${
+                className={`h-12 font-medium transition-all duration-300 ${
                   plan.popular
                     ? "gradient-primary text-primary-foreground hover:opacity-90 shadow-premium hover:scale-[1.02]"
                     : "hover:bg-primary/5 hover:text-primary hover:border-primary/30"

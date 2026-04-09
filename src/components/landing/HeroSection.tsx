@@ -9,37 +9,44 @@ const HeroSection = () => {
     <section className="relative overflow-hidden">
       {/* Background effects */}
       <div className="absolute inset-0 gradient-hero" />
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[600px] rounded-full bg-primary/5 blur-[120px] animate-pulse-slow" />
-      <div className="absolute top-40 -left-20 w-72 h-72 rounded-full bg-primary/8 blur-[80px] animate-float" />
-      <div className="absolute top-60 -right-20 w-72 h-72 rounded-full bg-[hsl(258_90%_66%/0.08)] blur-[80px] animate-float-delayed" />
+      <div className="absolute top-[10%] left-[10%] w-72 h-72 bg-primary/10 rounded-full blur-[100px] animate-blob filter" />
+      <div className="absolute top-[20%] right-[10%] w-96 h-96 bg-primary/5 rounded-full blur-[120px] animate-blob animation-delay-2000 filter" />
+      <div className="absolute bottom-[20%] left-[20%] w-80 h-80 bg-slate-200/20 rounded-full blur-[100px] animate-blob animation-delay-4000 filter" />
 
-      <div className="container relative mx-auto px-6 pt-20 pb-28 lg:pt-32 lg:pb-40">
+      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[600px] rounded-full bg-primary/5 blur-[120px]" />
+
+      <div className="container relative mx-auto px-6 pt-16 pb-20 lg:pt-24 lg:pb-32">
         <div className="max-w-4xl mx-auto text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-5 py-2 text-sm font-semibold text-primary mb-10 shadow-card backdrop-blur-sm animate-fade-in">
-            <Sparkles className="h-4 w-4" />
-            The #1 Product Data Engine for Global Sellers
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-white/40 px-5 py-2 text-sm font-medium text-primary mb-8 shadow-sm backdrop-blur-md animate-fade-in group cursor-default">
+            <Sparkles className="h-4 w-4 animate-pulse text-primary" />
+            <span className="font-semibold text-slate-900/80">
+              The #1 Product Data Engine for Global Sellers
+            </span>
           </div>
 
           {/* Headline */}
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-foreground mb-8 leading-[1.1] animate-fade-in">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold text-slate-900 mb-6 leading-[1.05] animate-fade-in tracking-tight">
             Import, Optimize &{" "}
-            <span className="text-gradient">Publish</span>
-            <br />
-            Products Everywhere
+            <span className="text-gradient decoration-clone drop-shadow-sm">Publish</span>
+            <br className="hidden sm:block" />
+            Products <span className="relative inline-block">Everywhere
+              <span className="absolute -bottom-1 left-0 w-full h-1 bg-primary/10 rounded-full"></span>
+            </span>
           </h1>
 
           {/* Subheading */}
           <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto leading-relaxed animate-fade-in">
             Scrape product data from any marketplace, edit inline with AI-powered tools,
-            and export to Daraz, Shopify, Amazon & more — all in one workspace.
+            and export to Daraz, Shopify, Amazon & more - all in one workspace.
           </p>
 
           {/* CTA */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-fade-in">
             <Button
               size="lg"
-              className="gradient-primary text-primary-foreground px-10 h-14 text-base font-bold shadow-premium hover:opacity-90 transition-all duration-300 hover:scale-[1.02]"
+              className="gradient-primary text-primary-foreground px-10 h-14 text-base font-semibold shadow-premium hover:opacity-90 transition-all duration-300 hover:scale-[1.02]"
               onClick={() => navigate("/dashboard")}
             >
               Start Free — No Credit Card
@@ -48,7 +55,7 @@ const HeroSection = () => {
             <Button
               variant="outline"
               size="lg"
-              className="px-10 h-14 text-base font-semibold border-border/80 hover:border-primary/30 hover:bg-primary/5 transition-all duration-300"
+              className="px-10 h-14 text-base font-medium border-border/80 hover:border-primary/30 hover:bg-primary/5 transition-all duration-300"
               onClick={() => navigate("/dashboard")}
             >
               Watch Demo
@@ -60,7 +67,7 @@ const HeroSection = () => {
             <div className="flex items-center gap-2">
               <div className="flex -space-x-2">
                 {[...Array(4)].map((_, i) => (
-                  <div key={i} className="h-8 w-8 rounded-full gradient-primary border-2 border-background flex items-center justify-center text-[10px] font-bold text-primary-foreground">
+                  <div key={i} className="h-8 w-8 rounded-full gradient-primary border-2 border-background flex items-center justify-center text-[10px] font-semibold text-primary-foreground">
                     {String.fromCharCode(65 + i)}
                   </div>
                 ))}
@@ -69,7 +76,7 @@ const HeroSection = () => {
             </div>
             <div className="flex items-center gap-1.5">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-warning text-warning" />
+                <Star key={i} className="h-4 w-4 fill-primary/20 text-primary/40" />
               ))}
               <span className="font-medium ml-1">4.9/5 rating</span>
             </div>

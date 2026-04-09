@@ -3,8 +3,16 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { Image, MoreHorizontal, Search, Filter, Plus, ChevronLeft, ChevronRight } from "lucide-react";
+import { Image, MoreHorizontal, Search, Filter, Plus, ChevronLeft, ChevronRight, Sparkles, Wand2, Percent, TrendingUp } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import ImageManager, { ProductImage, generatePlaceholderImages } from "./ImageManager";
 
 export type Product = {
@@ -34,9 +42,9 @@ export const initialProducts: Product[] = [
 ];
 
 const statusStyles: Record<string, string> = {
-  draft: "bg-muted text-muted-foreground",
-  ready: "bg-success/10 text-success",
-  exported: "bg-primary/10 text-primary",
+  draft: "bg-slate-100 text-slate-500 border-slate-200",
+  ready: "bg-primary/10 text-primary border-primary/20",
+  exported: "bg-slate-900 text-white border-transparent",
 };
 
 type EditingCell = { id: string; field: "title" | "description" | "price" } | null;
@@ -153,6 +161,52 @@ const ProductsTable = ({ products, onProductsChange }: ProductsTableProps) => {
     );
   };
 
+  const selectExact = (count: number) => {
+    const nextIds = filtered.slice(0, count).map(p => p.id);
+    setSelected(new Set(nextIds));
+    toast({ title: "Selection Updated", description: `Selected the top ${count} items.` });
+  };
+
+  const bulkTransform = (type: "seo" | "marketing" | "discount") => {
+    toast({ title: "AI Magic in Progress", description: `Applying ${type.toUpperCase()} optimization to ${selected.size} items...` });
+    
+    // Simulate short delay
+    setTimeout(() => {
+      const updated = products.map((p) => {
+        if (!selected.has(p.id)) return p;
+        
+        let newTitle = p.title;
+        let newDesc = p.description;
+        let newPrice = p.price;
+        
+        if (type === "seo") {
+          // Remove common stop words and add trend keywords - simulated
+          newTitle = `${p.title} - High Quality Trending ${p.title.split(' ').pop()}`;
+          if (newTitle.length > 60) newTitle = newTitle.substring(0, 60);
+        } else if (type === "marketing") {
+          newDesc = `✨ BEST SELLER ✨ ${p.description}. Satisfaction guaranteed with premium quality. Order now for fast shipping!`;
+        } else if (type === "discount") {
+          newPrice = Number((p.price * 0.95).toFixed(2));
+        }
+        
+        return { 
+          ...p, 
+          title: newTitle, 
+          description: newDesc, 
+          price: newPrice,
+          status: "ready" as const 
+        };
+      });
+      
+      onProductsChange(updated);
+      setSelected(new Set());
+      toast({ 
+        title: "Magic Complete!", 
+        description: `Successfully optimized ${selected.size} items. They are now Ready for Export.` 
+      });
+    }, 1200);
+  };
+
 
   const activeProduct = imageManagerProduct ? products.find((p) => p.id === imageManagerProduct) : null;
 
@@ -170,7 +224,7 @@ const ProductsTable = ({ products, onProductsChange }: ProductsTableProps) => {
           />
         </div>
         <div className="flex items-center gap-3">
-          <Button size="sm" className="h-10 w-full sm:w-auto gradient-primary text-primary-foreground hover:opacity-90 shadow-lg shadow-primary/20 font-bold rounded-xl px-5">
+          <Button size="sm" className="h-10 w-full sm:w-auto gradient-primary text-primary-foreground hover:opacity-90 shadow-lg shadow-primary/20 font-semibold rounded-xl px-5">
             Export All
           </Button>
         </div>
@@ -178,12 +232,50 @@ const ProductsTable = ({ products, onProductsChange }: ProductsTableProps) => {
 
       {/* Bulk actions */}
       {selected.size > 0 && (
-        <div className="mx-6 flex items-center gap-4 text-sm animate-in slide-in-from-top-2 duration-300 rounded-2xl bg-slate-900 text-white px-5 py-3 shadow-2xl">
-          <span className="font-bold">{selected.size} items selected</span>
-          <div className="h-4 w-px bg-white/20" />
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm" className="h-8 text-xs text-white hover:bg-white/10 hover:text-white rounded-lg">Make Draft</Button>
-            <Button variant="ghost" size="sm" className="h-8 text-xs text-red-400 hover:bg-red-500/10 hover:text-red-400 rounded-lg">Delete Permanently</Button>
+        <div className="mx-6 flex items-center justify-between gap-4 text-sm animate-in slide-in-from-top-2 duration-300 rounded-2xl bg-slate-900 text-white px-5 py-3 shadow-2xl">
+          <div className="flex items-center gap-4">
+            <span className="font-semibold">{selected.size} items selected</span>
+            <div className="h-4 w-px bg-white/20" />
+            <div className="flex items-center gap-2">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm" className="h-8 text-xs text-primary-foreground bg-primary/20 hover:bg-primary/30 border border-primary/30 rounded-lg">
+                    <Wand2 className="mr-1.5 h-3.5 w-3.5" />
+                    Magic AI Actions
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-56 rounded-xl">
+                  <DropdownMenuLabel>AI Optimization</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => bulkTransform("seo")} className="cursor-pointer">
+                    <TrendingUp className="mr-2 h-4 w-4 text-primary" />
+                    <span>SEO Title Optimizer</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => bulkTransform("marketing")} className="cursor-pointer">
+                    <Sparkles className="mr-2 h-4 w-4 text-primary" />
+                    <span>Attractive Buyer Copy</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => bulkTransform("discount")} className="cursor-pointer">
+                    <Percent className="mr-2 h-4 w-4 text-primary" />
+                    <span>Apply 5% Bulk Discount</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <Button variant="ghost" size="sm" className="h-8 text-xs text-white hover:bg-white/10 hover:text-white rounded-lg">Make Draft</Button>
+              <Button variant="ghost" size="sm" className="h-8 text-xs text-red-400 hover:bg-red-500/10 hover:text-red-400 rounded-lg">Delete</Button>
+            </div>
+          </div>
+          <div className="hidden md:flex items-center gap-2">
+            <span className="text-white/40 text-[10px] uppercase font-bold tracking-widest mr-2">Select:</span>
+            {[5, 20, 50].map(count => (
+              <button 
+                key={count}
+                onClick={() => selectExact(count)}
+                className="h-7 px-2.5 rounded-md bg-white/5 hover:bg-white/10 text-[10px] font-bold transition-colors border border-white/10"
+              >
+                {count}
+              </button>
+            ))}
           </div>
         </div>
       )}
@@ -194,19 +286,19 @@ const ProductsTable = ({ products, onProductsChange }: ProductsTableProps) => {
           <table className="w-full text-sm min-w-[800px]">
             <thead>
               <tr className="bg-slate-50/80 border-b border-slate-100">
-                <th className="w-12 p-3 sm:p-4 text-center">
+                <th className="w-12 px-4 py-3 text-center">
                   <Checkbox
                     checked={selected.size === paginated.length && paginated.length > 0}
                     onCheckedChange={toggleAll}
                     className="border-slate-300 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                   />
                 </th>
-                <th className="text-left p-3 sm:p-4 font-bold text-[10px] text-slate-500 uppercase tracking-[0.1em]">Product Info</th>
-                <th className="text-left p-3 sm:p-4 font-bold text-[10px] text-slate-500 uppercase tracking-[0.1em]">List Price</th>
-                <th className="text-center p-3 sm:p-4 font-bold text-[10px] text-slate-500 uppercase tracking-[0.1em]">Stock</th>
-                <th className="text-center p-3 sm:p-4 font-bold text-[10px] text-slate-500 uppercase tracking-[0.1em]">Assets</th>
-                <th className="text-left p-3 sm:p-4 font-bold text-[10px] text-slate-500 uppercase tracking-[0.1em]">Deployment</th>
-                <th className="w-12 p-3 sm:p-4" />
+                <th className="text-left px-4 py-3 font-semibold text-[10px] text-slate-400 uppercase tracking-widest">Product Info</th>
+                <th className="text-left px-4 py-3 font-semibold text-[10px] text-slate-400 uppercase tracking-widest">List Price</th>
+                <th className="text-center px-4 py-3 font-semibold text-[10px] text-slate-400 uppercase tracking-widest">Stock</th>
+                <th className="text-center px-4 py-3 font-semibold text-[10px] text-slate-400 uppercase tracking-widest">Assets</th>
+                <th className="text-left px-4 py-3 font-semibold text-[10px] text-slate-400 uppercase tracking-widest">Deployment</th>
+                <th className="w-12 px-4 py-3" />
               </tr>
             </thead>
             <tbody>
@@ -247,7 +339,7 @@ const ProductsTable = ({ products, onProductsChange }: ProductsTableProps) => {
                             />
                           ) : (
                             <p
-                              className="font-semibold text-foreground truncate cursor-pointer hover:text-primary transition-colors rounded px-1 -mx-1 hover:bg-primary/5"
+                              className="font-bold text-slate-900 truncate cursor-pointer hover:text-primary transition-colors rounded px-1 -mx-1 hover:bg-primary/5 tracking-tight"
                               onClick={() => setEditing({ id: product.id, field: "title" })}
                               title="Click to edit"
                             >
@@ -282,7 +374,7 @@ const ProductsTable = ({ products, onProductsChange }: ProductsTableProps) => {
                         />
                       ) : (
                         <span
-                          className="font-semibold text-foreground cursor-pointer hover:text-primary transition-colors rounded px-1 -mx-1 hover:bg-primary/5"
+                          className="font-medium text-foreground cursor-pointer hover:text-primary transition-colors rounded px-1 -mx-1 hover:bg-primary/5"
                           onClick={() => setEditing({ id: product.id, field: "price" })}
                           title="Click to edit"
                         >
@@ -300,8 +392,8 @@ const ProductsTable = ({ products, onProductsChange }: ProductsTableProps) => {
                         {imgs.length}
                       </button>
                     </td>
-                    <td className="p-3">
-                      <Badge variant="secondary" className={`${statusStyles[product.status]} text-xs font-semibold`}>
+                    <td className="px-4 py-3">
+                      <Badge variant="secondary" className={`${statusStyles[product.status]} text-[10px] font-bold uppercase border px-2 py-0.5 rounded-md`}>
                         {product.status}
                       </Badge>
                     </td>
@@ -337,7 +429,7 @@ const ProductsTable = ({ products, onProductsChange }: ProductsTableProps) => {
                 key={p}
                 variant={p === currentPage ? "default" : "ghost"}
                 size="icon"
-                className={`h-8 w-8 text-xs font-semibold ${p === currentPage ? "gradient-primary text-primary-foreground shadow-sm" : ""}`}
+                className={`h-8 w-8 text-xs font-medium ${p === currentPage ? "gradient-primary text-primary-foreground shadow-sm" : ""}`}
                 onClick={() => setPage(p)}
               >
                 {p}

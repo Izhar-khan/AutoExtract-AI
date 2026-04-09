@@ -37,10 +37,10 @@ const TestimonialsSection = () => {
       
       <div className="container relative mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 rounded-full border border-success/15 bg-success/5 px-4 py-1.5 text-xs font-semibold text-success mb-6 uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 rounded-full border border-success/15 bg-success/5 px-4 py-1.5 text-xs font-medium text-success mb-6">
             Testimonials
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-5 tracking-tight">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-5">
             Trusted by the world's <span className="text-gradient">best sellers</span>
           </h2>
           <p className="text-slate-500 text-lg max-w-xl mx-auto italic">
@@ -60,18 +60,18 @@ const TestimonialsSection = () => {
                 ))}
               </div>
               
-              <p className="text-slate-600 mb-8 leading-relaxed font-medium">
+              <p className="text-slate-600 mb-8 leading-relaxed">
                 "{t.quote}"
               </p>
               
               <div className="flex items-center gap-4 pt-6 border-t border-slate-50">
                 <Avatar className="h-10 w-10 border border-slate-100">
                   <AvatarImage src={t.avatar} />
-                  <AvatarFallback className="bg-slate-100 text-slate-600 text-xs font-bold">{t.fallback}</AvatarFallback>
+                  <AvatarFallback className="bg-slate-100 text-slate-600 text-xs font-semibold">{t.fallback}</AvatarFallback>
                 </Avatar>
                 <div>
-                  <p className="text-sm font-bold text-slate-900">{t.name}</p>
-                  <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">{t.role}</p>
+                  <p className="text-sm font-semibold text-slate-900">{t.name}</p>
+                  <p className="text-[10px] font-medium text-slate-400">{t.role}</p>
                 </div>
               </div>
 

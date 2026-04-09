@@ -6,11 +6,11 @@ const FooterSection = () => {
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           <div className="md:col-span-1">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="h-9 w-9 rounded-xl gradient-primary flex items-center justify-center shadow-premium">
-                <Package className="h-4 w-4 text-primary-foreground" />
+            <div className="flex items-center gap-2.5 mb-6">
+              <div className="h-9 w-9 rounded-xl bg-slate-900 flex items-center justify-center shadow-lg">
+                <Package className="h-5 w-5 text-white" />
               </div>
-              <span className="font-extrabold text-lg text-foreground">AutoExtract AI</span>
+              <span className="font-bold text-xl text-slate-900 tracking-tight">AutoExtract AI</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
               The product data engine for global sellers. Import, optimize, publish.
@@ -22,7 +22,7 @@ const FooterSection = () => {
             { title: "Company", links: ["About", "Careers", "Contact", "Privacy"] },
           ].map((col) => (
             <div key={col.title}>
-              <h4 className="font-semibold text-foreground text-sm mb-4">{col.title}</h4>
+              <h4 className="font-medium text-foreground text-sm mb-4">{col.title}</h4>
               <ul className="space-y-2.5">
                 {col.links.map((link) => (
                   <li key={link}>
